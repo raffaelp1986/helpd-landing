@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>helpd — real people. real help.</title>
+  <meta property="og:title" content="helpd — real people. real help.">
+  <meta property="og:image" content="/hero.png">
+  <noscript>
+    <style>
+      #loading { display: none !important; }
+      #view-off { display: flex !important; }
+      #footer-off { display: block !important; }
+    </style>
+  </noscript>
+  <style>
+    /* Plus Jakarta Sans, Tokotype, SIL OFL. License: /fonts/plus-jakarta-sans/OFL.txt */
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.woff2") format("woff2");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: #F7F6F2;
+      color: #0A0A0A;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wordmark {
+      margin: 0 0 28px;
+      font-weight: 800;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      color: #0A0A0A;
+    }
+
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .art {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: 0 0 72px;
+      background: #E4E1D8;
+    }
+
+    .art img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art.is-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #D5E6DC;
+    }
+
+    .who-text { min-width: 0; }
+
+    .name {
+      margin: 0;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 34px;
+      letter-spacing: -0.03em;
+      overflow-wrap: break-word;
+    }
+
+    .location {
+      margin: 2px 0 0;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      color: #6B6B68;
+      overflow-wrap: break-word;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 8px 0 0;
+      padding: 4px 8px 4px 6px;
+      border-radius: 999px;
+      background: #E3F2EA;
+      color: #1E7A4C;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .chip svg { display: block; flex: 0 0 auto; }
+
+    .bill-title {
+      margin: 28px 0 0;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 26px;
+      overflow-wrap: break-word;
+    }
+
+    .amount {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 8px;
+      margin: 16px 0 0;
+    }
+
+    .amount-raised {
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .amount-rest {
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 20px;
+      color: #6B6B68;
+    }
+
+    .track {
+      height: 8px;
+      margin-top: 14px;
+      border-radius: 999px;
+      background: #E4E1D8;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: #2D6A4A;
+    }
+
+    .funded {
+      margin: 10px 0 0;
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .story {
+      margin: 22px 0 0;
+      padding: 0;
+      border: 0;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #6B6B68;
+      overflow-wrap: break-word;
+    }
+
+    .primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 56px;
+      margin-top: 28px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 999px;
+      background: #2D6A4A;
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1;
+      cursor: default;
+    }
+
+    .primary:focus-visible,
+    .text-link:focus-visible {
+      outline: 2px solid #0A0A0A;
+      outline-offset: 3px;
+    }
+
+    .text-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 16px;
+      padding: 0 8px;
+      border: 0;
+      background: none;
+      color: #2D6A4A;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      text-align: center;
+      text-decoration: none;
+      cursor: default;
+    }
+
+    #view-live[hidden],
+    #view-off[hidden] {
+      display: none !important;
+    }
+
+    #view-live {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .live-pin { margin-top: auto; }
+
+    #view-off {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    #footer-off { margin-top: 0; }
+
+    .off-title {
+      margin: 0;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 34px;
+      letter-spacing: -0.03em;
+    }
+
+    .off-body {
+      margin: 12px 0 0;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #6B6B68;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 18px;
+      color: #6B6B68;
+    }
+
+    .footer p { margin: 0; }
+    .footer p + p { margin-top: 10px; }
+
+    .sk { background: #E4E1D8; border-radius: 8px; animation: sk-pulse 1.4s ease-in-out infinite; }
+    .sk-who { align-items: center; }
+    .sk-avatar { width: 72px; height: 72px; border-radius: 50%; flex: 0 0 72px; }
+    .sk-lines { flex: 1; min-width: 0; }
+    .sk-name { width: 62%; height: 28px; }
+    .sk-loc { width: 40%; height: 14px; margin-top: 8px; }
+    .sk-chip { width: 118px; height: 22px; margin-top: 10px; border-radius: 999px; }
+    .sk-title { width: 48%; height: 22px; margin-top: 28px; }
+    .sk-amount { width: 78%; height: 32px; margin-top: 16px; }
+    .sk-bar { height: 8px; margin-top: 14px; border-radius: 999px; }
+    .sk-funded { width: 28%; height: 14px; margin-top: 10px; }
+    .sk-story { width: 100%; height: 16px; margin-top: 22px; }
+    .sk-story-short { width: 72%; height: 16px; margin-top: 8px; }
+    .sk-btn { width: 100%; height: 56px; margin-top: 28px; border-radius: 999px; }
+
+    @keyframes sk-pulse {
+      50% { opacity: 0.55; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sk { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="wordmark">helpd</p>
+
+    <section id="loading">
+      <div class="who sk-who">
+        <div class="sk sk-avatar"></div>
+        <div class="sk-lines">
+          <div class="sk sk-name"></div>
+          <div class="sk sk-loc"></div>
+          <div class="sk sk-chip"></div>
+        </div>
+      </div>
+      <div class="sk sk-title"></div>
+      <div class="sk sk-amount"></div>
+      <div class="sk sk-bar"></div>
+      <div class="sk sk-funded"></div>
+      <div class="sk sk-story"></div>
+      <div class="sk sk-story-short"></div>
+      <div class="sk sk-btn"></div>
+    </section>
+
+    <section id="view-live" hidden>
+      <div class="who">
+        <div class="art" id="art"></div>
+        <div class="who-text">
+          <h1 class="name" id="name"></h1>
+          <p class="location" id="location" hidden></p>
+          <p class="chip">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.4 6.2 L4.7 8.5 L9.6 3.5" fill="none" stroke="#1E7A4C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Approved by helpd
+          </p>
+        </div>
+      </div>
+      <h2 class="bill-title" id="bill-title"></h2>
+      <p class="amount">
+        <span class="amount-raised" id="raised"></span>
+        <span class="amount-rest" id="amount-rest"></span>
+      </p>
+      <div class="track" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="fill" id="fill"></div>
+      </div>
+      <p class="funded" id="funded"></p>
+      <blockquote class="story" id="story" hidden></blockquote>
+      <div class="live-pin">
+        <button type="button" class="primary">Help in the helpd app</button>
+        <footer class="footer" id="footer-live" hidden>
+          <p>Approved by helpd means we reviewed the bill and Stripe verified this person’s identity. We don’t verify stories or how gifts are used.</p>
+          <p>Gifts on helpd aren’t tax-deductible.</p>
+        </footer>
+      </div>
+    </section>
+
+    <section id="view-off" class="off" hidden>
+      <h1 class="off-title">This request is no longer available</h1>
+      <p class="off-body">See other requests in the helpd app.</p>
+      <button type="button" class="primary">Open the helpd app</button>
+      <button type="button" class="text-link">Browse requests</button>
+    </section>
+
+    <footer class="footer" id="footer-off" hidden>
+      <p>Gifts on helpd aren’t tax-deductible.</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var SUPABASE_URL = "https://bqeyfhtaygvirmbqlrsu.supabase.co";
+      var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bGzo7G8oncO-Dx2YsvzwVw_Fgpq5EEe";
+      var ART = {
+        electricity: "/r/art/art-electricity-thumb.svg",
+        rent: "/r/art/art-rent-thumb.svg",
+        water: "/r/art/art-water-thumb.svg",
+        internet: "/r/art/art-internet-thumb.svg",
+        gas: "/r/art/art-gas-thumb.svg",
+        phone: "/r/art/art-phone-thumb.svg",
+        groceries: "/r/art/art-groceries-thumb.svg",
+        transport: "/r/art/art-transport-thumb.svg",
+        education: "/r/art/art-education-thumb.svg",
+        insurance: "/r/art/art-insurance-thumb.svg"
+      };
+
+      function show(state) {
+        document.getElementById("loading").hidden = state !== "loading";
+        document.getElementById("view-live").hidden = state !== "live";
+        document.getElementById("view-off").hidden = state !== "off";
+        document.getElementById("footer-live").hidden = state !== "live";
+        document.getElementById("footer-off").hidden = state !== "off";
+        document.querySelector("main").setAttribute("aria-busy", state === "loading" ? "true" : "false");
+      }
+
+      function publicIdFromPath(pathname) {
+        var parts = String(pathname || "").split("/").filter(function (part) {
+          return part.length > 0;
+        });
+        if (parts.length < 2 || parts[0] !== "r") return "";
+        var raw = parts[1];
+        try {
+          raw = decodeURIComponent(raw);
+        } catch (e) {}
+        return raw ? raw : "";
+      }
+
+      function capitalizeLeading(value) {
+        var word = String(value || "").trim();
+        if (!word) return "";
+        var lower = word.toLowerCase();
+        return lower.charAt(0).toUpperCase() + lower.slice(1);
+      }
+
+      function displayCategoryName(category) {
+        var word = String(category == null ? "" : category).trim();
+        if (!word) return "";
+        var lower = word.toLowerCase();
+        if (lower.endsWith(" bill")) {
+          var bare = lower.slice(0, -5).trim();
+          return bare ? capitalizeLeading(bare) : "";
+        }
+        return capitalizeLeading(word);
+      }
+
+      function displayBillTitle(category) {
+        var name = displayCategoryName(category);
+        return name ? name + " bill" : "Bill";
+      }
+
+      function publicName(first, lastInitial) {
+        var given = String(first == null ? "" : first).trim();
+        var initial = String(lastInitial == null ? "" : lastInitial).trim();
+        if (/^[A-Za-z]$/.test(initial)) initial = initial.toUpperCase() + ".";
+        if (given && initial) return given + " " + initial;
+        return given || initial;
+      }
+
+      function locationLine(city, state) {
+        var c = String(city == null ? "" : city).trim();
+        var s = String(state == null ? "" : state).trim();
+        if (c && s) return c + ", " + s;
+        return c || s;
+      }
+
+      function asCents(value) {
+        var n = Math.round(Number(value));
+        return isFinite(n) ? n : 0;
+      }
+
+      function formatUsd(cents) {
+        var n = asCents(cents);
+        var negative = n < 0;
+        var abs = Math.abs(n);
+        var dollars = Math.floor(abs / 100);
+        var frac = abs % 100;
+        var body = dollars.toLocaleString("en-US");
+        if (frac !== 0) body += "." + (frac < 10 ? "0" : "") + frac;
+        return (negative ? "-$" : "$") + body;
+      }
+
+      function fundedPercent(raisedCents, goalCents) {
+        if (!(goalCents > 0)) return 0;
+        var pct = Math.floor((raisedCents / goalCents) * 100);
+        if (pct < 0) return 0;
+        if (pct > 100) return 100;
+        return pct;
+      }
+
+      function storyQuote(story) {
+        var text = String(story == null ? "" : story).trim();
+        if (!text) return "";
+        return "\u201C" + text + "\u201D";
+      }
+
+      function paintFallback(slot) {
+        slot.classList.add("is-fallback");
+        slot.replaceChildren();
+        slot.insertAdjacentHTML(
+          "beforeend",
+          '<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">' +
+            '<rect x="8" y="5" width="16" height="22" rx="2" fill="none" stroke="#2D6A4A" stroke-width="1.8"/>' +
+            '<path d="M12 11h8M12 16h8M12 21h5" fill="none" stroke="#2D6A4A" stroke-width="1.8" stroke-linecap="round"/>' +
+          "</svg>"
+        );
+      }
+
+      function showArt(category) {
+        var slot = document.getElementById("art");
+        var key = displayCategoryName(category).toLowerCase();
+        var src = ART[key];
+        slot.classList.remove("is-fallback");
+        slot.replaceChildren();
+        if (!src) {
+          paintFallback(slot);
+          return;
+        }
+        var img = document.createElement("img");
+        img.alt = "";
+        img.width = 72;
+        img.height = 72;
+        img.addEventListener("error", function () { paintFallback(slot); });
+        img.src = src;
+        slot.appendChild(img);
+      }
+
+      function renderLive(row) {
+        var name = publicName(row.first_name, row.last_initial);
+        var nameEl = document.getElementById("name");
+        nameEl.textContent = name;
+        nameEl.hidden = !name;
+
+        var place = locationLine(row.city, row.state);
+        var locEl = document.getElementById("location");
+        locEl.textContent = place;
+        locEl.hidden = !place;
+
+        document.getElementById("bill-title").textContent = displayBillTitle(row.category);
+        showArt(row.category);
+
+        var raised = asCents(row.raised_cents);
+        var goal = asCents(row.goal_cents);
+        var pct = fundedPercent(raised, goal);
+        document.getElementById("raised").textContent = formatUsd(raised);
+        document.getElementById("amount-rest").textContent = "raised of " + formatUsd(goal) + " requested";
+        document.getElementById("funded").textContent = pct + "% funded";
+        document.getElementById("fill").style.width = pct + "%";
+        var bar = document.getElementById("bar");
+        bar.setAttribute("aria-valuenow", String(pct));
+        bar.setAttribute("aria-valuetext", pct + "% funded");
+
+        var quote = storyQuote(row.story);
+        var storyEl = document.getElementById("story");
+        storyEl.textContent = quote;
+        storyEl.hidden = !quote;
+      }
+
+      function load(id) {
+        fetch(SUPABASE_URL + "/rest/v1/rpc/get_public_request", {
+          method: "POST",
+          credentials: "omit",
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ p_public_id: id })
+        }).then(function (res) {
+          if (!res.ok) throw new Error("lookup");
+          return res.json();
+        }).then(function (data) {
+          if (!Array.isArray(data) || !data[0] || data[0].is_live !== true) {
+            show("off");
+            return;
+          }
+          renderLive(data[0]);
+          show("live");
+        }).catch(function () {
+          show("off");
+        });
+      }
+
+      var id = publicIdFromPath(location.pathname);
+      if (!id) show("off");
+      else load(id);
+    })();
+  </script>
+</body>
+</html>
