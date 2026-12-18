@@ -1,0 +1,7 @@
+# Public request pages stay out of search indexes.
+# GitHub Pages ignores this file. Cloudflare Pages applies it.
+/r/*
+  X-Robots-Tag: noindex
+
+/404.html
+  X-Robots-Tag: noindex
