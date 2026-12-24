@@ -2,244 +2,512 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>helpd — real people. real help.</title>
-  <meta property="og:title" content="helpd — real people. real help.">
-  <meta property="og:image" content="hero.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>helpd | A brighter way to help.</title>
+  <meta name="description" content="Everyday bills &amp; local, state and national resources">
+  <meta property="og:title" content="helpd | A brighter way to help.">
+  <meta property="og:description" content="Everyday bills &amp; local, state and national resources">
+  <meta property="og:image" content="assets/park-desktop.png">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#4BAFE5">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/park-desktop.webp" type="image/webp" media="(min-width: 768px) and (orientation: landscape)">
+  <link rel="preload" as="image" href="assets/park-mobile.webp" type="image/webp" media="(max-width: 767px), (orientation: portrait)">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      height: 100%;
-      background: #0A0A0A;
-      color: #F8F8F6;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
+    :root {
+      --sky: #4BAFE5;
+      --ink: #ffffff;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
     }
 
-    /* ── Layout ── */
-    .page {
-      min-height: 100vh;
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--sky);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
-    /* ── Nav ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 10;
-      padding: 24px 40px;
+    .bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .scrim { display: none; }
+
+    .glow {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      left: 50%;
+      top: 12%;
+      width: min(700px, 70vw);
+      height: min(520px, 58vh);
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(46,140,208,.40) 0%, rgba(46,140,208,.18) 55%, rgba(46,140,208,0) 78%);
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.08) 48%, rgba(255,255,255,.12) 100%);
+      border: 0.75px solid rgba(255,255,255,.38);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.42), inset 0 -0.5px 0 rgba(255,255,255,.14), 0 10px 30px rgba(12,52,90,.14);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+    }
+
+    .icon {
+      display: block;
+      filter: drop-shadow(0 10px 22px rgba(13,44,74,.26)) drop-shadow(0 2px 6px rgba(13,44,74,.16));
+    }
+
+    .nav {
+      display: none;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .lockup {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, transparent 100%);
+      gap: 10px;
+    }
+
+    .lockup .icon {
+      width: 40px;
+      height: 40px;
     }
 
     .wordmark {
-      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -0.5px;
-      color: #F8F8F6;
+      font-size: 23px;
+      letter-spacing: -0.04em;
+      color: #fff;
+      line-height: 1;
+      text-shadow: 0 1px 8px rgba(15,62,102,.28);
     }
 
-    .wordmark span {
-      color: #888888;
-    }
-
-    /* ── Hero ── */
-    .hero {
-      position: relative;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('hero.png');
-      background-size: cover;
-      background-position: center;
-      opacity: 0.45;
-    }
-
-    .hero-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(10,10,10,0.3) 0%,
-        rgba(10,10,10,0.1) 40%,
-        rgba(10,10,10,0.7) 80%,
-        rgba(10,10,10,1) 100%
-      );
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 0 24px;
-      max-width: 680px;
-    }
-
-    .brand-logo {
-      display: inline-block;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      color: #F8F8F6;
-      margin-bottom: 24px;
+    .hero-icon {
+      display: none;
     }
 
     h1 {
-      font-size: clamp(42px, 7vw, 72px);
       font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -2px;
-      color: #F8F8F6;
-      margin-bottom: 20px;
-    }
-
-    h1 em {
-      font-style: normal;
-      color: #BBBBBB;
+      color: #fff;
+      letter-spacing: -0.034em;
+      text-shadow: 0 3px 20px rgba(15,62,102,.32);
     }
 
     .sub {
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 1.6;
-      color: #888888;
-      margin-bottom: 48px;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      color: rgba(255,255,255,.96);
+      text-shadow: 0 1px 10px rgba(15,62,102,.30);
     }
 
-    /* ── Store Badges ── */
-    .store-badges {
+    .cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .badge {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
+      height: 60px;
+      padding: 0 8px;
+      border-radius: 30px;
+      pointer-events: none;
+      user-select: none;
     }
 
     .badge img {
       height: 44px;
       width: auto;
-      opacity: 0.9;
-      transition: opacity 0.2s;
-      cursor: default;
+      display: block;
+      border-radius: 8px;
     }
 
-    .badge img:hover {
-      opacity: 1;
-    }
-
-    /* ── Coming Soon pill ── */
-    .coming-soon {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 500;
-      color: #888888;
-      border: 1px solid rgba(248,248,246,0.1);
-      border-radius: 50px;
-      padding: 6px 16px;
-      letter-spacing: 0.5px;
-    }
-
-    .questions {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 28px;
-      z-index: 2;
-      text-align: center;
-      padding: 0 24px;
+    .soon {
       font-size: 14px;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #888888;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: rgba(255,255,255,.85);
+      text-shadow: 0 1px 8px rgba(10,40,70,.45), 0 0 2px rgba(10,40,70,.28);
     }
 
-    .questions a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    /* ── Footer ── */
     footer {
-      text-align: center;
-      padding: 32px 24px;
-      font-size: 12px;
-      color: #444444;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      width: 100%;
     }
 
-    footer a {
+    .foot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: -0.005em;
+      text-shadow: 0 1px 4px rgba(0,0,0,.28);
+      background: rgba(12, 18, 26, 0.48);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .foot a {
       color: inherit;
+      text-decoration: none;
+    }
+
+    .foot a:hover,
+    .foot a:focus-visible,
+    .nav a:hover,
+    .nav a:focus-visible {
       text-decoration: underline;
       text-underline-offset: 2px;
     }
 
-    footer a[href^="mailto:"] {
-      white-space: nowrap;
+    .foot .dot,
+    .nav .dot {
+      opacity: .6;
     }
 
-    /* ── Mobile ── */
-    @media (max-width: 600px) {
-      nav { padding: 20px 24px; }
-      .store-badges { flex-direction: column; align-items: center; }
-      .badge { width: 220px; justify-content: center; }
+    .foot-desktop { display: none; }
+    .foot-mobile { display: flex; }
+
+    /* ── Mobile: iOS Welcome screen ── */
+    @media (max-width: 767px) {
+      .scene {
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .bg img {
+        object-position: center 42%;
+      }
+
+      .glow {
+        top: 8%;
+        width: 120%;
+        height: 46%;
+        background: radial-gradient(ellipse at center, rgba(40,132,200,.34) 0%, rgba(40,132,200,.14) 55%, rgba(40,132,200,0) 78%);
+      }
+
+      .scrim {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 42%;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(to top, rgba(12, 36, 28, .42) 0%, rgba(12, 36, 28, .18) 42%, rgba(12, 36, 28, 0) 100%);
+      }
+
+      .stage {
+        padding: 18px 24px 0;
+      }
+
+      .hero {
+        flex: 1;
+        min-height: 0;
+        padding-top: 8px;
+      }
+
+      h1 {
+        margin-top: 28px;
+        font-size: clamp(36px, 11.2vw, 46px);
+        line-height: 1.03;
+        max-width: 11.5em;
+      }
+
+      .sub {
+        margin-top: 14px;
+        font-size: 17px;
+        line-height: 23px;
+        max-width: 18.5em;
+      }
+
+      .sub span {
+        display: block;
+      }
+
+      .cta {
+        margin-top: auto;
+        margin-bottom: 14px;
+        padding-top: 12px;
+      }
+
+      footer {
+        padding: 0 16px 18px;
+      }
+
+      .foot-mobile {
+        min-height: 36px;
+        padding: 8px 16px;
+        font-size: 13px;
+        gap: 9px;
+        background: rgba(12, 18, 26, 0.50);
+      }
+    }
+
+    /* Short phones, e.g. iPhone SE */
+    @media (max-width: 767px) and (max-height: 700px) {
+      .stage { padding-top: 10px; }
+      .hero { padding-top: 2px; }
+      .lockup .icon { width: 36px; height: 36px; }
+      .wordmark { font-size: 21px; }
+      h1 { margin-top: 16px; font-size: 34px; }
+      .sub { margin-top: 10px; font-size: 16px; line-height: 21px; }
+      .cta { margin-bottom: 10px; }
+      .badge { height: 54px; }
+      .badge img { height: 40px; }
+      footer { padding-bottom: 12px; }
+    }
+
+    /* ── Desktop / tablet landscape chrome ── */
+    @media (min-width: 768px) {
+      .nav {
+        position: absolute;
+        z-index: 4;
+        left: clamp(20px, 2.8vw, 40px);
+        right: clamp(20px, 2.8vw, 40px);
+        top: clamp(16px, 2.6vh, 24px);
+        height: 60px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px 0 12px;
+        background: rgba(12, 18, 26, 0.24);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid rgba(255,255,255,0.28);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand .icon {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand .wordmark {
+        font-size: 22px;
+      }
+
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding-right: 14px;
+      }
+
+      .links a {
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba(255,255,255,.94);
+        text-decoration: none;
+        padding: 8px 12px;
+        letter-spacing: -0.01em;
+        text-shadow: 0 1px 6px rgba(10,50,90,.25);
+      }
+
+      .links .dot {
+        color: rgba(255,255,255,.55);
+        font-size: 15px;
+      }
+
+      .stage {
+        justify-content: flex-start;
+        padding: clamp(108px, 16.2vh, 148px) 32px 84px;
+      }
+
+      .hero {
+        width: min(920px, 100%);
+      }
+
+      .lockup { display: none; }
+
+      .hero-icon {
+        display: block;
+        width: clamp(76px, 7.2vw, 92px);
+        height: clamp(76px, 7.2vw, 92px);
+      }
+
+      h1 {
+        margin-top: clamp(18px, 2.6vh, 26px);
+        font-size: clamp(40px, 4.7vw, 64px);
+        line-height: 1.04;
+      }
+
+      .sub {
+        margin-top: clamp(12px, 1.8vh, 18px);
+        font-size: clamp(17px, 1.5vw, 21px);
+        line-height: 1.35;
+        color: #fff;
+        text-shadow: 0 1px 12px rgba(15,62,102,.38), 0 0 2px rgba(15,62,102,.22);
+      }
+
+      .cta {
+        margin-top: clamp(22px, 3.4vh, 34px);
+      }
+
+      footer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: clamp(16px, 2.8vh, 26px);
+      }
+
+      .foot-desktop {
+        display: flex;
+        height: 40px;
+        padding: 0 22px;
+        font-size: 14px;
+      }
+
+      .foot-mobile { display: none; }
+    }
+
+    /* Tablet portrait: keep faces in frame with the portrait park art */
+    @media (min-width: 768px) and (orientation: portrait) {
+      .bg img { object-position: center 46%; }
+      .stage { padding-top: 118px; justify-content: flex-start; }
+      h1 { font-size: clamp(40px, 6vw, 56px); }
+    }
+
+    @media (min-width: 768px) and (max-height: 820px) {
+      .stage { padding-top: 104px; }
+      .hero-icon { width: 76px; height: 76px; }
+      h1 { margin-top: 16px; font-size: clamp(38px, 4.4vw, 56px); }
+      .sub { margin-top: 12px; }
+      .cta { margin-top: 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
+  <div class="scene">
+    <picture class="bg">
+      <source media="(min-width: 768px) and (orientation: landscape)" type="image/webp" srcset="assets/park-desktop.webp">
+      <source media="(min-width: 768px) and (orientation: landscape)" srcset="assets/park-desktop.png">
+      <source type="image/webp" srcset="assets/park-mobile.webp">
+      <img src="assets/park-mobile.png" alt="" width="780" height="1688">
+    </picture>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="scrim" aria-hidden="true"></div>
 
-    <!-- Nav -->
-    <nav>
-      <div class="wordmark">helpd<span>.me</span></div>
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/" aria-label="helpd home">
+        <picture>
+          <source type="image/webp" srcset="assets/helpd-icon.webp">
+          <img class="icon" src="assets/helpd-icon.png" alt="" width="38" height="38">
+        </picture>
+        <span class="wordmark">helpd</span>
+      </a>
+      <div class="links">
+        <a href="/terms">Terms</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="/privacy">Privacy</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="mailto:helpd@helpd.me">Contact</a>
+      </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-bg"></div>
-      <div class="hero-gradient"></div>
-      <div class="hero-content">
-        <div class="brand-logo">helpd</div>
-        <h1>real people.<br><em>real help.</em></h1>
-
-        <div class="store-badges">
-          <!-- Apple App Store -->
-          <div class="badge">
-            <img src="appstore-badge.svg" alt="Download on the App Store">
-            <!--<svg class="badge-icon" viewBox="0 0 814 1000" fill="#F8F8F6" xmlns="http://www.w3.org/2000/svg">
-              <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-127.4C46.7 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 70.1 0 128.4 46.3 172.5 46.3 42.8 0 109.3-49 192.5-49 31 0 108.2 2.6 168.6 71.9zm-174.5-89.3c-27.6-33.1-66.5-58.5-116.6-58.5-7.1 0-14.3.6-20.8 1.9 1.9-17.5 3.2-34.4 3.2-49 0-98.1-68.1-179.3-152.9-179.3-5.8 0-11.6.6-17.4 1.3 48.3 65.4 76 139.6 76 213.9 0 13-1.3 26-2.6 39.5 7.1-.6 14.9-1.3 22-1.3 55.1 0 105.2 24 141.3 65.4 1.9-11 3.8-22 3.8-34.9z"/>
-            </svg>-->
-          </div>
+    <div class="stage">
+      <section class="hero">
+        <div class="lockup">
+          <picture>
+            <source type="image/webp" srcset="assets/helpd-icon.webp">
+            <img class="icon" src="assets/helpd-icon.png" alt="" width="40" height="40">
+          </picture>
+          <span class="wordmark">helpd</span>
         </div>
+        <picture>
+          <source type="image/webp" srcset="assets/helpd-icon.webp">
+          <img class="icon hero-icon" src="assets/helpd-icon.png" alt="helpd" width="92" height="92">
+        </picture>
+        <h1>A brighter way to help.</h1>
+        <p class="sub"><span>Everyday bills &amp; local, state</span> <span>and national resources</span></p>
+        <div class="cta">
+          <div class="badge glass" role="img" aria-label="Download on the App Store" aria-disabled="true">
+            <img src="appstore-badge.svg" alt="">
+          </div>
+          <p class="soon">Coming soon</p>
+        </div>
+      </section>
+    </div>
 
-        <span class="coming-soon">coming soon</span>
-      </div>
-      <p class="questions">Questions? Email <a href="mailto:helpd@helpd.me">helpd@helpd.me</a></p>
-    </section>
-
-    <!-- Footer -->
     <footer>
-      © 2026 helpd · helpd.me · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="mailto:helpd@helpd.me">Contact: helpd@helpd.me</a>
+      <div class="foot foot-desktop">
+        <a href="mailto:helpd@helpd.me">helpd@helpd.me</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>© 2027 helpd</span>
+      </div>
+      <div class="foot foot-mobile">
+        <a href="mailto:helpd@helpd.me">helpd@helpd.me</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="/terms">Terms</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="/privacy">Privacy</a>
+      </div>
     </footer>
-
   </div>
 </body>
 </html>
