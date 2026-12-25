@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>helpd | A brighter way to help.</title>
   <meta name="description" content="Everyday bills &amp; local, state and national resources">
   <meta property="og:title" content="helpd | A brighter way to help.">
   <meta property="og:description" content="Everyday bills &amp; local, state and national resources">
   <meta property="og:image" content="assets/park-desktop.png">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#4BAFE5">
+  <meta name="theme-color" content="#309EDB">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
@@ -226,13 +226,42 @@
 
     /* ── Mobile: iOS Welcome screen ── */
     @media (max-width: 767px) {
+      html, body {
+        height: auto;
+        min-height: 100dvh;
+        min-height: 100lvh;
+        background: linear-gradient(180deg, #309EDB 0%, #2B5B35 100%);
+      }
+
       .scene {
+        min-height: 100dvh;
+        height: 100dvh;
+        justify-content: space-between;
         padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        height: 100lvh;
+        min-height: 100dvh;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        background: linear-gradient(180deg, #309EDB 0%, #2B5B35 100%);
       }
 
       .bg img {
-        object-position: center 42%;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 68%;
+        display: block;
       }
 
       .glow {
@@ -262,7 +291,7 @@
         flex: 1;
         min-height: 0;
         justify-content: flex-start;
-        padding-top: calc(25dvh - 78px);
+        padding-top: max(28px, calc(14dvh - 48px));
       }
 
       .lockup {
@@ -307,12 +336,13 @@
 
       .cta {
         margin-top: auto;
-        margin-bottom: 14px;
-        padding-top: 12px;
+        margin-bottom: 8px;
+        padding-top: 8px;
+        gap: 6px;
       }
 
       footer {
-        padding: 0 16px 18px;
+        padding: 0 16px 0;
       }
 
       .foot-mobile {
@@ -324,17 +354,18 @@
       }
     }
 
-    /* Short phones, e.g. iPhone SE */
-    @media (max-width: 767px) and (max-height: 700px) {
-      .hero { padding-top: calc(25dvh - 70px); }
+    /* Short phones and iOS Safari with browser chrome visible */
+    @media (max-width: 767px) and (max-height: 740px) {
+      .hero { padding-top: max(22px, calc(8dvh - 24px)); }
       .lockup picture,
-      .lockup .icon { width: 68px; height: 68px; }
-      h1 { margin-top: 14px; font-size: 24px; }
-      .sub { margin-top: 7px; font-size: 14px; line-height: 18px; }
-      .cta { margin-bottom: 10px; }
+      .lockup .icon { width: 64px; height: 64px; }
+      h1 { margin-top: 12px; font-size: 24px; }
+      .sub { margin-top: 6px; font-size: 14px; line-height: 18px; }
+      .cta { margin-bottom: 6px; padding-top: 4px; gap: 6px; }
       .badge { height: 54px; }
       .badge img { height: 40px; }
-      footer { padding-bottom: 12px; }
+      .soon { font-size: 13px; }
+      footer { padding-bottom: 0; }
     }
 
     /* ── Desktop / tablet landscape chrome ── */
