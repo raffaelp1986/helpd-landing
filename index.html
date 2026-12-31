@@ -9,7 +9,7 @@
   <meta property="og:description" content="Everyday bills &amp; local, state and national resources">
   <meta property="og:image" content="assets/park-desktop.png">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#309EDB">
+  <meta name="theme-color" content="#2AA2DF">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
@@ -230,17 +230,22 @@
     @media (max-width: 767px) {
       html, body {
         height: auto;
+        min-height: 100vh;
         min-height: 100dvh;
         min-height: 100lvh;
-        background: linear-gradient(180deg, #309EDB 0%, #2B5B35 100%);
+        background: #2AA2DF;
       }
 
       .scene {
+        min-height: 100vh;
         min-height: 100dvh;
+        min-height: 100lvh;
+        height: 100vh;
         height: 100dvh;
+        height: 100lvh;
         justify-content: space-between;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        padding-top: 0;
+        padding-bottom: 0;
       }
 
       .bg {
@@ -249,20 +254,28 @@
         left: 0;
         right: 0;
         bottom: 0;
-        width: 100vw;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
         height: 100lvh;
+        min-height: 100vh;
         min-height: 100dvh;
+        min-height: 100lvh;
         z-index: 0;
         pointer-events: none;
         overflow: hidden;
-        background: linear-gradient(180deg, #309EDB 0%, #2B5B35 100%);
+        background-color: #237359;
+        background-image: url("assets/park-mobile.png");
+        background-size: cover;
+        background-position: bottom center;
+        background-repeat: no-repeat;
       }
 
       .bg img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center 68%;
+        object-position: bottom center;
         display: block;
       }
 
@@ -286,7 +299,7 @@
       }
 
       .stage {
-        padding: 0 20px;
+        padding: env(safe-area-inset-top, 0px) 20px 0;
       }
 
       .hero {
@@ -349,7 +362,7 @@
 
       .foot-mobile {
         min-height: 36px;
-        padding: 8px 16px;
+        padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
         font-size: 13px;
         gap: 9px;
         flex-wrap: wrap;
@@ -370,6 +383,7 @@
       .badge img { height: 40px; }
       .soon { font-size: 13px; }
       footer { padding-bottom: 0; }
+      .foot-mobile { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
     }
 
     /* ── Desktop / tablet landscape chrome ── */
