@@ -310,6 +310,7 @@ ${items}
     a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #0b57d0;outline-offset:2px}
     .brand{display:flex;align-items:center;gap:0.6rem;margin:0 0 1.25rem;color:inherit;text-decoration:none;font-weight:700;letter-spacing:-0.03em}
     .brand img{width:32px;height:32px;border-radius:22%}
+    .tm{font-size:.38em;vertical-align:top;line-height:1;margin-left:.04em;color:inherit;font-weight:inherit}
     .intro{margin:0 0 1.25rem}
     .search{margin:0 0 1.5rem}
     .search-row{display:flex;gap:0.5rem;align-items:center}
@@ -338,9 +339,9 @@ ${items}
   <script type="application/ld+json">${faqJson}</script>
 </head>
 <body>
-  <a class="brand" href="/">
+  <a class="brand" href="/" aria-label="helpd">
     <img src="/assets/helpd-icon.png" alt="" width="32" height="32">
-    helpd
+    helpd<sup class="tm" aria-hidden="true">™</sup>
   </a>
   <main>
     <h1>${escapeHtml(COPY.h1)}</h1>
