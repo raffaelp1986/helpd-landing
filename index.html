@@ -224,51 +224,36 @@
     }
 
     .foot-desktop { display: none; }
-    .foot-mobile { display: flex; }
+    .foot-mobile { display: none; }
+    .nav-mobile { display: none; }
+    .copy-mobile { display: none; }
 
     /* ── Mobile: iOS Welcome screen ── */
     @media (max-width: 767px) {
       html, body {
         height: auto;
-        min-height: 100vh;
-        min-height: 100dvh;
-        min-height: 100lvh;
-        background: #2AA2DF;
+        overflow: visible;
+        min-height: 100svh;
+        background: linear-gradient(to bottom, #2AA2DF 0 50%, #207259 50% 100%);
       }
 
       .scene {
-        min-height: 100vh;
-        min-height: 100dvh;
-        min-height: 100lvh;
-        height: 100vh;
-        height: 100dvh;
-        height: 100lvh;
+        height: 100svh;
+        min-height: 100svh;
         justify-content: space-between;
         padding-top: 0;
         padding-bottom: 0;
       }
 
       .bg {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        height: 100lvh;
-        min-height: 100vh;
-        min-height: 100dvh;
-        min-height: 100lvh;
+        height: 100%;
         z-index: 0;
         pointer-events: none;
         overflow: hidden;
-        background-color: #237359;
-        background-image: url("assets/park-mobile.png");
-        background-size: cover;
-        background-position: bottom center;
-        background-repeat: no-repeat;
+        background: none;
       }
 
       .bg img {
@@ -277,6 +262,82 @@
         object-fit: cover;
         object-position: bottom center;
         display: block;
+      }
+
+      .bg::before,
+      .bg::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .bg::before {
+        top: 0;
+        height: 90px;
+        background: linear-gradient(to bottom, #2AA2DF, transparent);
+      }
+
+      .bg::after {
+        bottom: 0;
+        height: 120px;
+        background: linear-gradient(to top, #207259, transparent);
+      }
+
+      .nav-mobile {
+        position: absolute;
+        z-index: 4;
+        top: calc(env(safe-area-inset-top) + 8px);
+        left: 12px;
+        right: 12px;
+        height: 52px;
+        border-radius: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px 0 12px;
+        background: rgba(12, 18, 26, 0.24);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid rgba(255,255,255,0.28);
+      }
+
+      .nav-mobile .brand-mobile {
+        display: flex;
+        align-items: center;
+        flex: none;
+      }
+
+      .nav-mobile .brand-mobile img {
+        width: 28px;
+        height: 28px;
+        border-radius: 22.5%;
+        display: block;
+      }
+
+      .nav-mobile .links-mobile {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        padding-right: 4px;
+      }
+
+      .nav-mobile .links-mobile a {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        text-decoration: none;
+        white-space: nowrap;
+        letter-spacing: -0.01em;
+      }
+
+      .nav-mobile .links-mobile .dot {
+        color: rgba(255,255,255,.7);
+        font-size: 14px;
+        flex: none;
       }
 
       .glow {
@@ -299,14 +360,14 @@
       }
 
       .stage {
-        padding: env(safe-area-inset-top, 0px) 20px 0;
+        padding: calc(env(safe-area-inset-top) + 84px) 20px 0;
       }
 
       .hero {
         flex: 1;
         min-height: 0;
         justify-content: flex-start;
-        padding-top: max(28px, calc(14dvh - 48px));
+        padding-top: 0;
       }
 
       .lockup {
@@ -351,30 +412,35 @@
 
       .cta {
         margin-top: auto;
-        margin-bottom: 8px;
+        margin-bottom: max(12px, env(safe-area-inset-bottom));
         padding-top: 8px;
         gap: 6px;
       }
 
-      footer {
-        padding: 0 16px 0;
+      .copy-mobile {
+        display: block;
+        margin: 0;
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255,255,255,.70);
+        letter-spacing: -0.005em;
       }
 
-      .foot-mobile {
-        min-height: 36px;
-        padding: 14px 16px;
-        margin-bottom: max(12px, env(safe-area-inset-bottom));
-        font-size: 13px;
-        gap: 9px;
-        flex-wrap: wrap;
-        justify-content: center;
-        background: rgba(12, 18, 26, 0.50);
+      footer {
+        display: none;
       }
+    }
+
+    @media (max-width: 360px) {
+      .nav-mobile { padding: 0 8px 0 10px; }
+      .nav-mobile .links-mobile { gap: 2px; }
+      .nav-mobile .links-mobile a,
+      .nav-mobile .links-mobile .dot { font-size: 12px; }
     }
 
     /* Short phones and iOS Safari with browser chrome visible */
     @media (max-width: 767px) and (max-height: 740px) {
-      .hero { padding-top: max(22px, calc(8dvh - 24px)); }
+      .hero { padding-top: 0; }
       .lockup picture,
       .lockup .icon { width: 64px; height: 64px; }
       h1 { margin-top: 12px; font-size: 24px; }
@@ -383,7 +449,9 @@
       .badge { height: 54px; }
       .badge img { height: 40px; }
       .soon { font-size: 13px; }
-      footer { padding-bottom: 0; }
+      .nav-mobile .links-mobile { gap: 3px; }
+      .nav-mobile .links-mobile a,
+      .nav-mobile .links-mobile .dot { font-size: 13px; }
     }
 
     /* ── Desktop / tablet landscape chrome ── */
@@ -489,12 +557,11 @@
 
       .foot-desktop {
         display: flex;
-        flex-wrap: wrap;
         justify-content: center;
-        min-height: 40px;
+        min-height: 28px;
         height: auto;
-        padding: 8px 22px;
-        font-size: 14px;
+        padding: 5px 14px;
+        font-size: 12px;
       }
 
       .foot-mobile { display: none; }
@@ -527,6 +594,24 @@
     <div class="glow" aria-hidden="true"></div>
     <div class="scrim" aria-hidden="true"></div>
 
+    <nav class="nav-mobile" aria-label="Primary">
+      <a class="brand-mobile" href="/" aria-label="helpd home">
+        <picture>
+          <source type="image/webp" srcset="assets/helpd-icon.webp">
+          <img src="assets/helpd-icon.png" alt="" width="28" height="28">
+        </picture>
+      </a>
+      <div class="links-mobile">
+        <a href="/help">Help</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="mailto:helpd@helpd.me">Contact</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="/terms">Terms</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </nav>
+
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="/" aria-label="helpd home">
         <picture>
@@ -536,11 +621,13 @@
         <span class="wordmark"><span class="wm">helpd<sup class="tm" aria-hidden="true">™</sup></span></span>
       </a>
       <div class="links">
+        <a href="/help">Help</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="mailto:helpd@helpd.me">Contact</a>
+        <span class="dot" aria-hidden="true">·</span>
         <a href="/terms">Terms</a>
         <span class="dot" aria-hidden="true">·</span>
         <a href="/privacy">Privacy</a>
-        <span class="dot" aria-hidden="true">·</span>
-        <a href="mailto:helpd@helpd.me">Contact</a>
       </div>
     </nav>
 
@@ -564,20 +651,13 @@
             <img src="appstore-badge.svg" alt="">
           </div>
           <p class="soon">Coming soon</p>
+          <p class="copy-mobile">© 2027 helpd LLC</p>
         </div>
       </section>
     </div>
 
     <footer>
       <div class="foot foot-desktop">
-        <a href="/help">Help</a>
-        <span class="dot" aria-hidden="true">·</span>
-        <a href="mailto:helpd@helpd.me">Contact</a>
-        <span class="dot" aria-hidden="true">·</span>
-        <a href="/terms">Terms</a>
-        <span class="dot" aria-hidden="true">·</span>
-        <a href="/privacy">Privacy</a>
-        <span class="dot" aria-hidden="true">·</span>
         <span>© 2027 helpd LLC</span>
       </div>
       <div class="foot foot-mobile">
