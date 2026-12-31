@@ -28,14 +28,12 @@ const COPY = {
   introAfter: " and we'll reply within 2 business days.",
   searchLabel: "Search help",
   searchPlaceholder: "Search, like refund or payouts",
-  clearSearch: "Clear search",
   topics: "Topics",
   related: "Related",
   backToTopics: "Back to topics",
   noResultsBefore: 'No answers match "',
   noResultsAfter:
     '". Try other words, or email helpd@helpd.me and we\'ll reply within 2 business days.',
-  copyright: "© 2027 helpd",
 };
 
 function fail(msg) {
@@ -230,7 +228,7 @@ function footerHtml() {
       <span class="dot" aria-hidden="true">·</span>
       <a href="/privacy/">Privacy</a>
     </nav>
-    <p class="copyright">${escapeHtml(COPY.copyright)}</p>
+    <p class="copyright">© 2027 helpd LLC</p>
   </footer>`;
 }
 
@@ -300,33 +298,38 @@ ${items}
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <style>
-    body{font-family:system-ui,sans-serif;line-height:1.55;max-width:42rem;margin:2rem auto;padding:0 1.25rem;color:#111;background:#fff}
+    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;line-height:1.55;max-width:42rem;margin:2rem auto;padding:0 1.25rem;color:#111;background:#fff}
     h1,h2,h3{line-height:1.25}
     h1{font-size:1.75rem;margin:0 0 0.7em}
     h2{font-size:1.2rem;margin-top:2rem}
     h3{font-size:1.05rem;margin:0;display:inline;font-weight:700}
     p,li{margin:0.7em 0}
-    a{color:#0b57d0}
-    a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #0b57d0;outline-offset:2px}
+    a{color:#111;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:rgba(17,17,17,.3)}
+    a:hover{text-decoration-color:rgba(17,17,17,.75)}
+    a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #111;outline-offset:2px}
     .brand{display:flex;align-items:center;gap:0.6rem;margin:0 0 1.25rem;color:inherit;text-decoration:none;font-weight:700;letter-spacing:-0.03em}
     .brand img{width:32px;height:32px;border-radius:22%}
-    .tm{font-size:.38em;vertical-align:top;line-height:1;margin-left:.04em;color:inherit;font-weight:inherit}
+    .wm{font-weight:700}
+    .tm{font-size:.38em;font-weight:600;line-height:0;vertical-align:baseline;position:relative;top:-1.05em;margin-left:.06em;letter-spacing:0}
     .intro{margin:0 0 1.25rem}
     .search{margin:0 0 1.5rem}
-    .search-row{display:flex;gap:0.5rem;align-items:center}
-    .search input[type="search"]{flex:1;min-width:0;font:inherit;padding:0.55rem 0.7rem;border:1px solid #bbb;border-radius:8px;background:#fff;color:#111}
-    .search button{font:inherit;padding:0.5rem 0.75rem;border:1px solid #bbb;border-radius:8px;background:#f4f4f4;color:#111;cursor:pointer}
+    .search input[type="search"]{width:100%;min-width:0;font:inherit;padding:0.55rem 0.7rem;border:1px solid #bbb;border-radius:8px;background:#fff;color:#111}
     .search-count{min-height:1.4em;margin:0.45em 0 0;color:#333}
     .no-results{margin:0.7em 0}
     .topics{margin:0 0 1.5rem;padding:0}
     .topics h2{margin-top:0}
-    .topics ul{margin:0.4em 0 0;padding-left:1.2rem}
+    .topics ul{list-style:none;margin:0.4em 0 0;padding:0}
+    .topics li{margin:0 0 12px}
+    .topics li:last-child{margin-bottom:0}
     .topic-desc{color:#333}
-    details{border-top:1px solid #e4e4e4;padding:0.7rem 0}
+    details{border-top:1px solid #e4e4e4}
     details:last-of-type{border-bottom:1px solid #e4e4e4}
-    summary{cursor:pointer;list-style:revert}
-    summary::-webkit-details-marker{color:#333}
-    .answer{padding:0.15rem 0 0.35rem}
+    summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    summary::-webkit-details-marker{display:none}
+    summary::marker{content:""}
+    summary::after{content:"";width:7px;height:7px;border-right:1.5px solid #111;border-bottom:1.5px solid #111;transform:rotate(45deg);flex:none;margin-top:-3px}
+    details[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+    .answer{padding:0 0 0.7rem}
     .related{font-size:0.98rem}
     .back{margin:0.9em 0 0}
     .site-footer{margin:2.5rem 0 1.25rem;padding-top:1.15rem;border-top:1px solid #ddd;font-size:0.95rem;color:#333}
@@ -335,13 +338,14 @@ ${items}
     .site-footer .copyright{margin:0.7em 0 0}
     .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     [hidden]{display:none !important}
+    @media (max-width:767px){body{padding-left:20px;padding-right:20px}}
   </style>
   <script type="application/ld+json">${faqJson}</script>
 </head>
 <body>
   <a class="brand" href="/" aria-label="helpd">
     <img src="/assets/helpd-icon.png" alt="" width="32" height="32">
-    helpd<sup class="tm" aria-hidden="true">™</sup>
+    <span class="wm">helpd<sup class="tm" aria-hidden="true">™</sup></span>
   </a>
   <main>
     <h1>${escapeHtml(COPY.h1)}</h1>
@@ -351,7 +355,6 @@ ${items}
       <div class="search-row">
         <label class="visually-hidden" for="help-q">${escapeHtml(COPY.searchLabel)}</label>
         <input id="help-q" type="search" name="q" placeholder="${escapeAttr(COPY.searchPlaceholder)}" autocomplete="off" spellcheck="false">
-        <button type="button" id="help-clear" aria-label="${escapeAttr(COPY.clearSearch)}">Clear</button>
       </div>
       <p class="search-count" id="help-count" aria-live="polite"></p>
       <p class="no-results" id="help-empty" hidden></p>
@@ -373,7 +376,6 @@ ${footerHtml()}
   (function () {
     var form = document.getElementById("help-search");
     var input = document.getElementById("help-q");
-    var clearBtn = document.getElementById("help-clear");
     var countEl = document.getElementById("help-count");
     var emptyEl = document.getElementById("help-empty");
     var index = [];
@@ -411,6 +413,7 @@ ${footerHtml()}
       for (var i = 0; i < details.length; i++) details[i].hidden = false;
       var sections = document.querySelectorAll("section.topic");
       for (var j = 0; j < sections.length; j++) sections[j].hidden = false;
+      document.getElementById("topics").hidden = false;
       emptyEl.hidden = true;
       emptyEl.textContent = "";
       setCount(0, false);
@@ -442,6 +445,7 @@ ${footerHtml()}
         sections[s].hidden = !visible;
       }
 
+      document.getElementById("topics").hidden = true;
       setCount(n, true);
 
       if (n === 0) {
@@ -474,7 +478,6 @@ ${footerHtml()}
         clearSearch();
       }
     });
-    clearBtn.addEventListener("click", clearSearch);
     form.addEventListener("submit", function (ev) { ev.preventDefault(); });
 
     function openHash() {

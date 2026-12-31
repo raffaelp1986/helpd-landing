@@ -11,12 +11,13 @@
 <body>
   <a class="site-wordmark" href="/" aria-label="helpd">
     <style>
-      .site-wordmark{display:inline-flex;align-items:center;gap:0.55rem;margin:0 0 1.25rem;color:#111;text-decoration:none;font-weight:700;letter-spacing:-0.03em;font-size:1.15rem}
+      .site-wordmark{display:inline-flex;align-items:center;gap:0.55rem;margin:0 0 1.25rem;color:#111;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-0.03em;font-size:1.15rem}
       .site-wordmark img{width:32px;height:32px;border-radius:22%}
-      .tm{font-size:.38em;vertical-align:top;line-height:1;margin-left:.04em;color:inherit;font-weight:inherit}
+      .site-wordmark .wm{font-weight:700}
+      .tm{font-size:.38em;font-weight:600;line-height:0;vertical-align:baseline;position:relative;top:-1.05em;margin-left:.06em;letter-spacing:0}
     </style>
     <img src="/assets/helpd-icon.png" alt="" width="32" height="32">
-    helpd<sup class="tm" aria-hidden="true">™</sup>
+    <span class="wm">helpd<sup class="tm" aria-hidden="true">™</sup></span>
   </a>
   <main>
     <header>
@@ -121,14 +122,17 @@
   </main>
   <footer class="site-footer">
     <style>
-      .site-footer{margin:2.5rem 0 1rem;padding-top:1.15rem;border-top:1px solid #ddd;font-size:0.95rem;color:#333}
-      .site-footer a{color:#0b57d0}
-      .site-footer a:focus-visible{outline:2px solid #0b57d0;outline-offset:2px}
+      .site-footer{margin:2.5rem 0 1rem;padding-top:1.15rem;border-top:1px solid #ddd;font-size:0.95rem;color:#333;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif}
+      .site-footer a{color:#111;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:rgba(17,17,17,.3)}
+      .site-footer a:hover{text-decoration-color:rgba(17,17,17,.75)}
+      .site-footer a:focus-visible{outline:2px solid #111;outline-offset:2px}
       .site-footer .dot{opacity:.55;margin:0 .4rem}
+      .site-footer .copyright{margin:0.7em 0 0}
     </style>
     <nav aria-label="Footer">
       <a href="/help/">Help</a><span class="dot" aria-hidden="true">·</span><a href="mailto:helpd@helpd.me">Contact</a><span class="dot" aria-hidden="true">·</span><a href="/terms/">Terms</a><span class="dot" aria-hidden="true">·</span><a href="/privacy/">Privacy</a>
     </nav>
+    <p class="copyright">© 2027 helpd LLC</p>
   </footer>
 </body>
 </html>
