@@ -129,6 +129,8 @@
       text-shadow: 0 1px 8px rgba(15,62,102,.28);
     }
 
+    .tm { font-size: .38em; font-weight: 600; line-height: 0; vertical-align: baseline; position: relative; top: -1.05em; margin-left: .06em; letter-spacing: 0; }
+
     .hero-icon {
       display: none;
     }
@@ -350,6 +352,8 @@
         padding: 8px 16px;
         font-size: 13px;
         gap: 9px;
+        flex-wrap: wrap;
+        justify-content: center;
         background: rgba(12, 18, 26, 0.50);
       }
     }
@@ -471,8 +475,11 @@
 
       .foot-desktop {
         display: flex;
-        height: 40px;
-        padding: 0 22px;
+        flex-wrap: wrap;
+        justify-content: center;
+        min-height: 40px;
+        height: auto;
+        padding: 8px 22px;
         font-size: 14px;
       }
 
@@ -512,7 +519,7 @@
           <source type="image/webp" srcset="assets/helpd-icon.webp">
           <img class="icon" src="assets/helpd-icon.png" alt="" width="38" height="38">
         </picture>
-        <span class="wordmark">helpd</span>
+        <span class="wordmark"><span class="wm">helpd<sup class="tm" aria-hidden="true">™</sup></span></span>
       </a>
       <div class="links">
         <a href="/terms">Terms</a>
@@ -530,7 +537,7 @@
             <source type="image/webp" srcset="assets/helpd-icon.webp">
             <img class="icon" src="assets/helpd-icon.png" alt="helpd" width="72" height="72">
           </picture>
-          <span class="wordmark">helpd</span>
+          <span class="wordmark"><span class="wm">helpd<sup class="tm" aria-hidden="true">™</sup></span></span>
         </div>
         <picture>
           <source type="image/webp" srcset="assets/helpd-icon.webp">
@@ -549,16 +556,25 @@
 
     <footer>
       <div class="foot foot-desktop">
-        <a href="mailto:helpd@helpd.me">helpd@helpd.me</a>
+        <a href="/help">Help</a>
         <span class="dot" aria-hidden="true">·</span>
-        <span>© 2027 helpd</span>
-      </div>
-      <div class="foot foot-mobile">
-        <a href="mailto:helpd@helpd.me">helpd@helpd.me</a>
+        <a href="mailto:helpd@helpd.me">Contact</a>
         <span class="dot" aria-hidden="true">·</span>
         <a href="/terms">Terms</a>
         <span class="dot" aria-hidden="true">·</span>
         <a href="/privacy">Privacy</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>© 2027 helpd LLC</span>
+      </div>
+      <div class="foot foot-mobile">
+        <a href="/help">Help</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="mailto:helpd@helpd.me">Contact</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="/terms">Terms</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="/privacy">Privacy</a>
+        <span>© 2027 helpd LLC</span>
       </div>
     </footer>
   </div>

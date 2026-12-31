@@ -1,0 +1,675 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-31",
+  "contact": "helpd@helpd.me",
+  "categories": [
+    {
+      "id": "getting-started",
+      "title": "Getting started",
+      "description": "What helpd is, who can use it, and the places and programs on the helpd tab."
+    },
+    {
+      "id": "requests-and-bills",
+      "title": "Requests and bills",
+      "description": "Which bills you can list, how requests are checked, limits, canceling, and what others see."
+    },
+    {
+      "id": "giving-gifts",
+      "title": "Giving gifts",
+      "description": "What a gift on helpd is, who sees your name, and what helpd does and does not check."
+    },
+    {
+      "id": "fees-and-refunds",
+      "title": "Fees and refunds",
+      "description": "What a gift costs, which cards work, and when a gift can be refunded."
+    },
+    {
+      "id": "payouts-and-identity",
+      "title": "Payouts and identity checks",
+      "description": "How gifts reach your bank through Stripe, identity checks, money taken back, and taxes."
+    },
+    {
+      "id": "account-and-privacy",
+      "title": "Account and privacy",
+      "description": "Deleting your account, the information helpd collects, and how location is used."
+    },
+    {
+      "id": "safety-and-reporting",
+      "title": "Safety and reporting",
+      "description": "Reporting and blocking, and what to do in an emergency."
+    },
+    {
+      "id": "contact-us",
+      "title": "Contact us",
+      "description": "How to reach helpd and what to send."
+    }
+  ],
+  "redirects": {},
+  "entries": [
+    {
+      "id": "what-is-helpd",
+      "category": "getting-started",
+      "question": "What is helpd?",
+      "answer": "Helpd is an online marketplace. People can list a personal bill they need help paying, and other people can choose to send a gift toward it.\n\nThe app also lists places and programs run by other organizations, such as food pantries and government programs.\n\nHelpd is not a charity or nonprofit, is not tax-exempt, and does not raise money for charitable causes. It is not a bank, lender, insurer, or biller, and it does not pay anyone's bills. Payments and payouts are handled by Stripe.\n\nSee [Terms Section 2](/terms/#2-what-helpd-is-and-what-it-is-not).",
+      "keywords": [
+        "about",
+        "what is helpd",
+        "marketplace",
+        "charity",
+        "nonprofit",
+        "bills",
+        "gift"
+      ],
+      "related": [
+        "who-can-use-helpd",
+        "is-my-gift-tax-deductible",
+        "help-near-you-listings"
+      ],
+      "source": "Terms 2",
+      "status": "approved"
+    },
+    {
+      "id": "who-can-use-helpd",
+      "category": "getting-started",
+      "question": "Who can use helpd?",
+      "answer": "You must be at least 18 years old, live in the United States, and be able to form a binding contract. Helpd is available only in the United States.\n\nEach person can have one account, in their own name. You can sign in with your email address and a password, or with Sign in with Apple. When you sign up with email, we send you a 6-digit code to confirm it.\n\nTo post a request, you also need a US bank account in your own name, and you must complete Stripe's identity check.\n\nSee [Terms Section 3](/terms/#3-eligibility).",
+      "keywords": [
+        "age",
+        "18",
+        "eligibility",
+        "sign up",
+        "create account",
+        "one account",
+        "magic link",
+        "password",
+        "Sign in with Apple",
+        "United States"
+      ],
+      "related": [
+        "what-is-helpd",
+        "why-verify-identity-with-stripe",
+        "what-bills-can-i-list"
+      ],
+      "source": "Terms 3; Terms 4; Privacy 9",
+      "status": "approved"
+    },
+    {
+      "id": "help-near-you-listings",
+      "category": "getting-started",
+      "question": "What are the places and programs on the helpd tab?",
+      "answer": "The helpd tab lists places and programs run by other organizations, such as food pantries, food drives, housing counselors, and government programs. Helpd doesn't run, fund, endorse, or vouch for them, and helpd isn't a government agency.\n\nHours, dates, eligibility, and other details can change and may be wrong or out of date, so check with the organization before you go or apply. Helpd never charges you to use a listing and never takes money, food, or pledges in the app for a listed organization.\n\nYou can suggest a place, a food drive, or a correction in the app. Don't include anyone's personal information or a private home address.\n\nSee [Terms Section 13A](/terms/#13a-help-near-you-listings).",
+      "keywords": [
+        "helpd tab",
+        "help near you",
+        "food pantry",
+        "food drive",
+        "programs",
+        "resources",
+        "suggest a place",
+        "listing"
+      ],
+      "related": [
+        "what-is-helpd",
+        "does-helpd-use-my-location"
+      ],
+      "source": "Terms 13A; Privacy 2 (Place suggestions)",
+      "status": "approved"
+    },
+    {
+      "id": "what-bills-can-i-list",
+      "category": "requests-and-bills",
+      "question": "What bills can I list?",
+      "answer": "You can list a bill that is in your own name and that you owe, in these categories: Electricity, Water, Internet, Gas, Phone, Groceries, Transport, Education, and Insurance. Insurance means car, renters, home, or life insurance, not health, dental, or vision insurance. Some categories may not be in the app yet.\n\nYou can't list someone else's bill, a bill you have already paid, or anything that isn't a real bill. Medical and healthcare bills aren't accepted at this time. You can list a bill of up to $10,000, but helpd caps each request at $500, so gifts toward that bill can't add up to more than $500.\n\nA past due bill is fine if it is still unpaid, the due date you set for the request is in the future, and the bill photo is genuine and matches you.\n\nSee [Terms Section 5](/terms/#5-requests-and-profiles-for-recipients).",
+      "keywords": [
+        "bill",
+        "categories",
+        "electricity",
+        "utilities",
+        "medical",
+        "past due",
+        "insurance",
+        "post a request",
+        "$10,000"
+      ],
+      "related": [
+        "how-are-requests-checked",
+        "request-limit-and-closing"
+      ],
+      "source": "Terms 5.1; Terms 12",
+      "status": "approved"
+    },
+    {
+      "id": "how-are-requests-checked",
+      "category": "requests-and-bills",
+      "question": "How are requests checked?",
+      "answer": "Before a request is listed, helpd reviews the bill photo to confirm it appears genuine and matches the person asking. Stripe verifies the identity of each person who receives payouts.\n\nYour name and address on the bill must match the identity you give Stripe. We may ask for more, and we may contact your biller to confirm.\n\nAn \"Approved by helpd\" badge means only that these checks were done. Helpd doesn't verify a person's story, doesn't guarantee that a bill is accurate or hasn't been paid another way, and doesn't control how money is used. Give only what you are comfortable giving.\n\nSee [Terms Section 7](/terms/#7-what-helpd-checks-and-what-it-does-not).",
+      "keywords": [
+        "verified",
+        "verification",
+        "review",
+        "approved by helpd",
+        "badge",
+        "fake bill",
+        "scam",
+        "real"
+      ],
+      "related": [
+        "what-bills-can-i-list",
+        "does-helpd-make-sure-gift-pays-bill",
+        "report-or-block"
+      ],
+      "source": "Terms 5.3; Terms 7",
+      "status": "approved"
+    },
+    {
+      "id": "how-much-can-i-ask-for",
+      "category": "requests-and-bills",
+      "question": "How much can I ask for?",
+      "answer": "You can ask for up to $500 per request, even if your bill is bigger.",
+      "keywords": [
+        "limit",
+        "maximum",
+        "500",
+        "amount",
+        "how much",
+        "cap"
+      ],
+      "related": [
+        "request-limit-and-closing",
+        "what-bills-can-i-list"
+      ],
+      "source": "Terms 5.1, 5.4",
+      "status": "approved"
+    },
+    {
+      "id": "why-500-limit",
+      "category": "requests-and-bills",
+      "question": "Why is the limit $500?",
+      "answer": "Helpd is built for everyday bills, where a little help can make a real difference this month. By everyday bills, we mean the regular costs of daily life: utilities like electricity, water, and gas, phone and internet, groceries, getting to work or school, and insurance. Keeping requests to $500 means more of them get fully covered, and givers can see exactly what their gift helps pay for.\n\nSmaller requests also help keep helpd a place people can trust. They're simpler to review and verify, and they keep the focus on real, everyday needs. We may revisit the limit as helpd grows.",
+      "keywords": [
+        "why",
+        "500",
+        "limit",
+        "cap",
+        "maximum",
+        "trust"
+      ],
+      "related": [
+        "how-much-can-i-ask-for",
+        "what-bills-can-i-list"
+      ],
+      "source": "Product policy (Terms 5.4)",
+      "status": "approved"
+    },
+    {
+      "id": "request-limit-and-closing",
+      "category": "requests-and-bills",
+      "question": "When does my request close?",
+      "answer": "If your bill is less than $500, your request closes when the bill amount is reached.\n\nA request also closes on its due date, even if it isn't fully funded. You keep the gifts already received, and they are paid out as usual. See [How and when do I get paid?](#how-payouts-work).\n\nSee [Terms Section 5.4](/terms/#5-requests-and-profiles-for-recipients).",
+      "keywords": [
+        "limit",
+        "$500",
+        "cap",
+        "maximum",
+        "due date",
+        "closes",
+        "funded",
+        "expired"
+      ],
+      "related": [
+        "cancel-a-request",
+        "how-payouts-work"
+      ],
+      "source": "Terms 5.4",
+      "status": "approved",
+      "id_note": "question changed Dec 31; id kept stable"
+    },
+    {
+      "id": "cancel-a-request",
+      "category": "requests-and-bills",
+      "question": "Can I cancel my request?",
+      "answer": "Yes. You can cancel a live request at any time. Gifts that haven't been paid out yet are refunded in full to the givers, including all fees, and won't be paid to you.\n\nAmounts already paid out to you before you cancel stay with you. In a few cases helpd can still take money back, such as confirmed fraud. See [Can a gift be taken back after it's paid out?](#gift-taken-back-after-payout).\n\nSee [Terms Section 10.1](/terms/#10-refunds-reversals-and-chargebacks).",
+      "keywords": [
+        "cancel",
+        "close request",
+        "withdraw",
+        "stop request",
+        "refund givers"
+      ],
+      "related": [
+        "request-limit-and-closing",
+        "gift-taken-back-after-payout",
+        "can-i-get-a-refund"
+      ],
+      "source": "Terms 5.4; Terms 10.1; Terms 10.2",
+      "status": "approved"
+    },
+    {
+      "id": "what-others-see-on-my-request",
+      "category": "requests-and-bills",
+      "question": "What can other people see on my request?",
+      "answer": "Signed-in helpd users can see your first name and last initial, city and state, category, bill amount, amount requested and raised, due date, story, and any story photos you add. We never show your full bill. Your bill documents are seen only by helpd staff and service providers who need them for review.\n\nA live request also has a public web page that anyone with its link can see. It shows the same details except the bill amount and story photos. We ask search engines not to index these pages, but we can't control where people share the link or copies they make. When the request is no longer live, the page says it is no longer available.\n\nOn the map in the app, live requests are counted together at a fixed point for their city, never at your location.\n\nSee [Terms Section 13](/terms/#13-your-content-reporting-and-blocking) and [Privacy Section 4](/privacy/#4-how-we-share-information).",
+      "keywords": [
+        "privacy",
+        "public",
+        "share link",
+        "who can see",
+        "name",
+        "bill amount",
+        "map",
+        "story"
+      ],
+      "related": [
+        "photos-of-children",
+        "will-they-see-my-name",
+        "what-information-does-helpd-collect"
+      ],
+      "source": "Terms 13; Privacy 4",
+      "status": "approved"
+    },
+    {
+      "id": "photos-of-children",
+      "category": "requests-and-bills",
+      "question": "Can I add photos of my children to my request?",
+      "answer": "No. Story photos must not include children. They also must not include IDs, addresses, bills, account numbers, or medical or health documents. Only add photos you took or have the right to share.\n\nStory photos are shown only to signed-in helpd users while your request is live or funded, never on the public page. Another user can still save or screenshot a photo they can see, so leave out anything you don't want others to see. We may reject or remove any photo.\n\nSee [Terms Section 13](/terms/#13-your-content-reporting-and-blocking).",
+      "keywords": [
+        "photo",
+        "children",
+        "kids",
+        "child",
+        "story photo",
+        "picture",
+        "declined photo",
+        "removed photo"
+      ],
+      "related": [
+        "what-others-see-on-my-request"
+      ],
+      "source": "Terms 13; Privacy 4",
+      "status": "approved"
+    },
+    {
+      "id": "is-my-gift-tax-deductible",
+      "category": "giving-gifts",
+      "question": "Is my gift tax-deductible?",
+      "answer": "No. A gift on helpd is a personal gift to the person named on the request. It is not a donation to a charity, it is not tax-deductible, and helpd does not issue charitable tax receipts. Helpd is not a charity or nonprofit. Ask a tax adviser about your situation.\n\nGiving is completely optional. You get no goods, services, or other benefit in return. A gift is not a loan, investment, or purchase, and no one is expected to repay it. If a gift tax filing applies to your gifts, that is your responsibility.\n\nSee [Terms Section 6](/terms/#6-contributions-are-personal-gifts).",
+      "keywords": [
+        "tax",
+        "deductible",
+        "donation",
+        "donate",
+        "charity",
+        "nonprofit",
+        "receipt",
+        "write off",
+        "501c3"
+      ],
+      "related": [
+        "what-is-helpd",
+        "can-i-get-a-refund",
+        "taxes-on-gifts-received"
+      ],
+      "source": "Terms 2; Terms 6(a), (b), (c), (e), (g)",
+      "status": "approved"
+    },
+    {
+      "id": "will-they-see-my-name",
+      "category": "giving-gifts",
+      "question": "Will the person I help see my name?",
+      "answer": "Only if you choose. Each time you give, you can turn on \"Show my name\". It's off by default. When it's on, the person you help sees only your first name and last initial, and only in the app.\n\nWe never show your email to the person you help, and we never show givers' names on public pages or in share images. Otherwise, the person sees how many people gave, not who gave.\n\nSee [Privacy Section 4](/privacy/#4-how-we-share-information).",
+      "keywords": [
+        "anonymous",
+        "name",
+        "show my name",
+        "privacy",
+        "giver",
+        "who gave",
+        "email"
+      ],
+      "related": [
+        "what-others-see-on-my-request",
+        "what-information-does-helpd-collect"
+      ],
+      "source": "Privacy 4; Privacy 7",
+      "status": "approved"
+    },
+    {
+      "id": "does-helpd-make-sure-gift-pays-bill",
+      "category": "giving-gifts",
+      "question": "Does helpd make sure my gift pays the bill?",
+      "answer": "No. The person who asked agrees to use gifts toward the bill in their request, and to tell us promptly if they can't, for example because the bill was paid another way. Helpd doesn't monitor or control how money is used, and doesn't guarantee that a request will be funded or that a bill will be paid.\n\nHelpd doesn't pay bills directly. Gifts are paid out to the person's US bank account through Stripe. Give only what you are comfortable giving.\n\nSee [Terms Section 7](/terms/#7-what-helpd-checks-and-what-it-does-not).",
+      "keywords": [
+        "pay bill directly",
+        "biller",
+        "use of funds",
+        "where does my money go",
+        "guarantee"
+      ],
+      "related": [
+        "how-are-requests-checked",
+        "report-or-block",
+        "can-i-get-a-refund"
+      ],
+      "source": "Terms 2; Terms 5.5; Terms 7",
+      "status": "approved"
+    },
+    {
+      "id": "what-are-the-fees",
+      "category": "fees-and-refunds",
+      "question": "What are the fees?",
+      "answer": "The giver pays all fees, on top of the gift. At checkout you see two lines, \"Contribution\" and \"helpd fee (includes card processing and payout fees)\", then the total. The exact total is always shown before you pay and on your receipt. The fee is not part of the gift.\n\nThe helpd fee has three parts: helpd's fee of 6% of the gift, Stripe's card processing fee on the total charged, and an estimate of Stripe's fees for sending the money to the person's bank. For most US-issued cards, Stripe's card processing fee is currently 2.9% plus $0.30 of the total charged. So the fee is more than 6% of the gift.\n\nBecause the giver pays the fees, the person you help receives 100% of your gift.\n\nThe minimum gift is $10. The only exception is a final gift that exactly equals what a request still needs, which can be less than $10.\n\nSee [Terms Section 8](/terms/#8-fees-and-payments).",
+      "keywords": [
+        "fee",
+        "cost",
+        "6%",
+        "processing",
+        "stripe fee",
+        "minimum",
+        "$10",
+        "100%",
+        "total",
+        "checkout"
+      ],
+      "related": [
+        "which-cards-can-i-use",
+        "can-i-get-a-refund",
+        "how-payouts-work"
+      ],
+      "source": "Terms 5.6; Terms 8.1; Terms 8.2; Terms 8.4",
+      "status": "approved"
+    },
+    {
+      "id": "which-cards-can-i-use",
+      "category": "fees-and-refunds",
+      "question": "Which cards can I use?",
+      "answer": "You can pay with a credit or debit card, or with a digital wallet where available. Helpd accepts only cards issued in the United States, including when you use them through a digital wallet. If your card was issued outside the United States, it is declined before you are charged.\n\nAll amounts are in US dollars. Payments are processed by Stripe.\n\nSee [Terms Section 8.3](/terms/#8-fees-and-payments).",
+      "keywords": [
+        "card",
+        "debit",
+        "credit",
+        "Apple Pay",
+        "digital wallet",
+        "declined",
+        "international",
+        "foreign card",
+        "payment method"
+      ],
+      "related": [
+        "what-are-the-fees"
+      ],
+      "source": "Terms 8.3; Terms 8.4",
+      "status": "approved"
+    },
+    {
+      "id": "can-i-get-a-refund",
+      "category": "fees-and-refunds",
+      "question": "Can I get a refund on a gift?",
+      "answer": "Gifts are final and non-refundable, except for confirmed fraud, a duplicate charge, or a request canceled before payout.\n\nIn those cases you get a full refund, including all fees. If helpd confirms fraud or a fake bill, we refund every gift to that request, even ones already paid out, without you having to ask. If a request is canceled or removed before your gift is paid out, your gift is refunded. If helpd caused a duplicate charge, or a charge over a request's limit, that charge is refunded.\n\nTo report suspected fraud or a fake bill, email helpd@helpd.me within 90 days of the charge. You can make up to 3 claims a month.\n\nPlease contact us before you file a card dispute, so we can try to fix it. This doesn't limit your rights with your card issuer.\n\nSee [Terms Section 10.1](/terms/#10-refunds-reversals-and-chargebacks).",
+      "keywords": [
+        "refund",
+        "money back",
+        "non-refundable",
+        "fraud",
+        "fake",
+        "duplicate charge",
+        "chargeback",
+        "dispute",
+        "cancel"
+      ],
+      "related": [
+        "cancel-a-request",
+        "report-or-block",
+        "what-are-the-fees"
+      ],
+      "source": "Terms 10.1; live checkout line",
+      "status": "approved"
+    },
+    {
+      "id": "how-payouts-work",
+      "category": "payouts-and-identity",
+      "question": "How and when do I get paid?",
+      "answer": "Gifts go to your Stripe Connect account and are then paid out by ACH to your US bank account. Stripe processes payments and payouts.\n\nHelpd holds each gift for at least 2 days for fraud review. After the hold, and once Stripe makes the funds available, helpd sends them to your bank in the next daily payout. Stripe often makes funds available about 7 days after a gift, and longer for a first payout.\n\nStripe says a first payout usually completes 7 to 14 days after the first live payment, and that standard payouts usually reach your bank 1 to 2 business days after they are sent. Stripe or your bank may add time, and payouts due on a weekend or holiday arrive the next business day.\n\nYou receive 100% of each gift, because the giver pays the fees. Stripe may limit, hold, or stop payouts.\n\nSee [Terms Section 5.6](/terms/#5-requests-and-profiles-for-recipients) and [Terms Section 11](/terms/#11-stripe).",
+      "keywords": [
+        "payout",
+        "paid",
+        "bank",
+        "deposit",
+        "when",
+        "how long",
+        "Stripe",
+        "ACH",
+        "hold",
+        "timing"
+      ],
+      "related": [
+        "why-verify-identity-with-stripe",
+        "gift-taken-back-after-payout",
+        "what-are-the-fees"
+      ],
+      "source": "Terms 5.6; Terms 11",
+      "status": "approved"
+    },
+    {
+      "id": "why-verify-identity-with-stripe",
+      "category": "payouts-and-identity",
+      "question": "Why do I need to verify my identity with Stripe?",
+      "answer": "To receive payouts, you must complete Stripe's identity check and have a US bank account in your own name. When you set up payouts, you agree to helpd's Terms and to the Stripe Connected Account Agreement.\n\nYou enter your legal name and your bank's routing and account numbers in the app. The app sends your bank numbers directly to Stripe, and helpd doesn't receive or store your full account number. If Stripe needs more, such as your date of birth, the last 4 digits of your Social Security number, or a photo of your ID, you enter it in the app. It passes through helpd's servers on its way to Stripe, and helpd doesn't store it. If a step can't be done in the app, you finish it on a Stripe page.\n\nHelpd receives your identity check status, your bank's name, and the last four digits of the account.\n\nSee [Terms Section 11](/terms/#11-stripe) and [Privacy Section 2](/privacy/#2-information-we-collect).",
+      "keywords": [
+        "identity",
+        "verify",
+        "KYC",
+        "Stripe",
+        "SSN",
+        "Social Security",
+        "ID",
+        "bank account",
+        "routing number",
+        "set up payouts"
+      ],
+      "related": [
+        "stripe-max-verification-attempts",
+        "how-payouts-work"
+      ],
+      "source": "Terms 3; Terms 11; Privacy 2 (Recipient identity and bank information)",
+      "status": "approved"
+    },
+    {
+      "id": "stripe-max-verification-attempts",
+      "category": "payouts-and-identity",
+      "question": "Stripe says I reached the maximum number of attempts",
+      "answer": "Email helpd@helpd.me from the email on your helpd account. We'll check your account and, if we can, let you try again. We'll reply within 2 business days. Please don't send your Social Security number, ID photos, or bank numbers by email. If Stripe still can't confirm your identity, payouts can't be set up. Any gifts not yet paid out go back to the givers.",
+      "keywords": [
+        "maximum attempts",
+        "too many attempts",
+        "locked",
+        "identity check failed",
+        "verification failed",
+        "Stripe",
+        "reset",
+        "blocked"
+      ],
+      "related": [
+        "why-verify-identity-with-stripe",
+        "how-payouts-work"
+      ],
+      "source": "Terms 5.8 (approved Dec 31, 2026; in the verification reset publish package, not yet live); 2 business day reply target approved Dec 31, 2026",
+      "status": "approved"
+    },
+    {
+      "id": "gift-taken-back-after-payout",
+      "category": "payouts-and-identity",
+      "question": "Can a gift be taken back after it's paid out?",
+      "answer": "Only in a few cases. We may take back all or part of a gift if helpd confirms fraud or a fake bill and refunds the giver. We may also take it back if the giver's card issuer reverses the payment in a dispute that is lost, and we confirm fraud or a fake bill, that you broke our Terms, or that you didn't respond to our notice within 10 days. Stripe, a card network, or the law can also require it. In any other lost dispute, helpd bears the loss.\n\nWe take back only the amount that was paid to you for that gift. We never take back fees, and we don't charge you Stripe's dispute fee.\n\nAt least 10 days before, we email you and notify you in the app with the amount, the request, the reason, the date, and how to respond. You can reply with information, such as proof that your bill is real. If we decide a reversal was wrong, we return the money to you.\n\nSee [Terms Section 10.2 and 10.4](/terms/#10-refunds-reversals-and-chargebacks).",
+      "keywords": [
+        "reversal",
+        "take back",
+        "chargeback",
+        "dispute",
+        "clawback",
+        "fraud",
+        "notice",
+        "10 days"
+      ],
+      "related": [
+        "bank-debit-authorization",
+        "cancel-a-request",
+        "can-i-get-a-refund"
+      ],
+      "source": "Terms 10.2; Terms 10.4",
+      "status": "approved"
+    },
+    {
+      "id": "bank-debit-authorization",
+      "category": "payouts-and-identity",
+      "question": "Why can Stripe debit my bank account?",
+      "answer": "If money is taken back, we reverse the transfer that sent it to you. This lowers your Stripe balance and can use money from gifts you receive later. If your balance goes below zero, Stripe may debit your linked US bank account by ACH for that amount. You agree to this in the bank debit authorization when you set up payouts.\n\nIf the debit fails, the negative balance stays and you agree to repay it. Until it's paid, we may hold payouts and pause or close your requests or account. We don't charge interest or late fees, but your bank may charge you for a returned debit.\n\nYou can cancel the authorization as described in it. If you do, we may stop payouts and close your account. Deleting your account also ends the authorization, and any balance owed is still owed.\n\nSee [Terms Section 10.3, 10.5 and 10.6](/terms/#10-refunds-reversals-and-chargebacks).",
+      "keywords": [
+        "debit",
+        "bank debit",
+        "authorization",
+        "ACH",
+        "negative balance",
+        "withdraw from my bank",
+        "mandate"
+      ],
+      "related": [
+        "gift-taken-back-after-payout",
+        "delete-my-account"
+      ],
+      "source": "Terms 10.3; Terms 10.5; Terms 10.6; Privacy 7",
+      "status": "approved"
+    },
+    {
+      "id": "taxes-on-gifts-received",
+      "category": "payouts-and-identity",
+      "question": "Do I owe tax on gifts I receive?",
+      "answer": "Gifts are generally not taxable income to the person who receives them, but you are responsible for your own tax reporting and any taxes that apply.\n\nStripe or helpd may be required to report some payments to the IRS. Federal Form 1099-K reporting currently applies only above $20,000 and more than 200 transactions in a year, and some states use lower limits.\n\nHelpd doesn't give tax advice. Ask a tax adviser about your situation.\n\nSee [Terms Section 6](/terms/#6-contributions-are-personal-gifts).",
+      "keywords": [
+        "tax",
+        "income",
+        "IRS",
+        "1099-K",
+        "1099",
+        "report",
+        "taxes"
+      ],
+      "related": [
+        "is-my-gift-tax-deductible",
+        "how-payouts-work"
+      ],
+      "source": "Terms 2; Terms 5.7; Terms 6(d)",
+      "status": "approved"
+    },
+    {
+      "id": "delete-my-account",
+      "category": "account-and-privacy",
+      "question": "How do I delete my account?",
+      "answer": "In the app, go to Profile > Delete account. You can also email helpd@helpd.me.\n\nWe close your open requests and right away delete your profile, profile photo, saved cards, saved places, and story photos. Gifts to your requests that haven't been paid out are refunded to the givers in full, including all fees. If a gift, refund, or payout is still in progress, we finish it and then complete the deletion automatically.\n\nWe delete or anonymize your other information within 30 days, except records we must keep, such as gift, payment, payout, refund, dispute, and tax records, bank debit authorization and Terms acceptance records, and security and fraud records. Your bank debit authorization ends, and any balance owed is still owed.\n\nSee [Privacy Section 7](/privacy/#7-deleting-your-account-and-your-choices) and [Section 6](/privacy/#6-how-long-we-keep-information).",
+      "keywords": [
+        "delete",
+        "close account",
+        "remove account",
+        "erase",
+        "data deletion"
+      ],
+      "related": [
+        "what-information-does-helpd-collect",
+        "bank-debit-authorization"
+      ],
+      "source": "Terms 4; Privacy 6; Privacy 7",
+      "status": "approved"
+    },
+    {
+      "id": "what-information-does-helpd-collect",
+      "category": "account-and-privacy",
+      "question": "What information does helpd collect?",
+      "answer": "In short: your account details, such as name, email, and sign-in method; what you post on a request; your bill documents; limited payment details from Stripe, such as card brand and last four digits; payout and identity check status from Stripe; records of what you agreed to; reports and blocks; and how you use the app, such as screens you open and buttons you tap.\n\nWe don't receive full card numbers or full bank account numbers. Helpd uses no advertising tools and no outside analytics companies, and we don't sell or share personal information.\n\nOur hosting providers keep request logs that can include your IP address and an approximate city from it. They are kept for about 7 days.\n\nIf you live in California, you can ask to know, delete, or correct your information, or to limit our use of sensitive information, by emailing helpd@helpd.me. We respond within 45 days.\n\nThe [Privacy Policy](/privacy/) has the full details.",
+      "keywords": [
+        "privacy",
+        "data",
+        "personal information",
+        "collect",
+        "CCPA",
+        "California",
+        "sell",
+        "IP address",
+        "analytics",
+        "tracking"
+      ],
+      "related": [
+        "delete-my-account",
+        "does-helpd-use-my-location",
+        "what-others-see-on-my-request"
+      ],
+      "source": "Privacy 2; Privacy 4; Privacy 6; Privacy 8",
+      "status": "approved"
+    },
+    {
+      "id": "does-helpd-use-my-location",
+      "category": "account-and-privacy",
+      "question": "Does helpd use my location?",
+      "answer": "Only if you allow it. The app uses your device's approximate location to show requests in Discover and places near you on the helpd tab. It rounds it to about 2 km (1 mile) before sending it to us. We use it only to answer that search, and we don't save it to your account or keep it.\n\nYou can type a city or ZIP code instead, which is saved only on your device. You can turn off location anytime in your device settings.\n\nMaps in the app are provided by Apple Maps, so Apple receives the map area you view and, when you use your current location, your rounded location.\n\nSee [Privacy Section 2](/privacy/#2-information-we-collect).",
+      "keywords": [
+        "location",
+        "GPS",
+        "nearby",
+        "map",
+        "ZIP code",
+        "city",
+        "Apple Maps",
+        "tracking"
+      ],
+      "related": [
+        "what-information-does-helpd-collect",
+        "help-near-you-listings"
+      ],
+      "source": "Privacy 2 (Location); Privacy 4 (With Apple); Privacy 6",
+      "status": "approved"
+    },
+    {
+      "id": "report-or-block",
+      "category": "safety-and-reporting",
+      "question": "How do I report or block someone?",
+      "answer": "You can report a request, profile, or note in the app, or email helpd@helpd.me. You can block a user whose request, profile, or note you see. When you block someone, you stop seeing their requests and profiles and can't give to them. Blocking doesn't change a gift you already made.\n\nWe don't tell people that you reported or blocked them. Only helpd staff see reports and blocks. We review reports, and we may remove content or close accounts that break our Terms, but we may not tell you what we decide.\n\nReports aren't for emergencies. If someone is in danger, call 911. For a mental health crisis, call or text 988.\n\nSee [Terms Section 13](/terms/#13-your-content-reporting-and-blocking).",
+      "keywords": [
+        "report",
+        "block",
+        "scam",
+        "fraud",
+        "fake",
+        "harassment",
+        "abuse",
+        "unsafe",
+        "emergency",
+        "911",
+        "988"
+      ],
+      "related": [
+        "how-are-requests-checked",
+        "can-i-get-a-refund"
+      ],
+      "source": "Terms 7; Terms 13; Privacy 2 (Reports and blocks)",
+      "status": "approved"
+    },
+    {
+      "id": "contact-helpd",
+      "category": "contact-us",
+      "question": "How do I contact helpd?",
+      "answer": "Email helpd@helpd.me. We'll reply within 2 business days.\n\nIf you have a dispute with helpd, our Terms ask you to contact us first and give us 30 days to try to resolve it.\n\nSee [Terms Section 18](/terms/#18-governing-law-and-disputes).",
+      "keywords": [
+        "contact",
+        "email",
+        "support",
+        "help",
+        "customer service",
+        "complaint"
+      ],
+      "related": [
+        "stripe-max-verification-attempts",
+        "report-or-block"
+      ],
+      "source": "Terms 1; Terms 18; Terms 20; 2 business day reply target approved Dec 31, 2026",
+      "status": "approved"
+    }
+  ]
+}

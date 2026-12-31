@@ -9,6 +9,16 @@
   </style>
 </head>
 <body>
+  <a class="site-wordmark" href="/" aria-label="helpd">
+    <style>
+      .site-wordmark{display:inline-flex;align-items:center;gap:0.55rem;margin:0 0 1.25rem;color:#111;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-0.03em;font-size:1.15rem}
+      .site-wordmark img{width:32px;height:32px;border-radius:22%}
+      .site-wordmark .wm{font-weight:700}
+      .tm{font-size:.38em;font-weight:600;line-height:0;vertical-align:baseline;position:relative;top:-1.05em;margin-left:.06em;letter-spacing:0}
+    </style>
+    <img src="/assets/helpd-icon.png" alt="" width="32" height="32">
+    <span class="wm">helpd<sup class="tm" aria-hidden="true">™</sup></span>
+  </a>
   <main>
     <header>
       <h1>helpd Privacy Policy</h1>
@@ -21,10 +31,10 @@
     </section>
     <section id="2-information-we-collect">
     <h2>2. Information we collect</h2>
-    <p><strong>Account information:</strong> name and email address; city and state, if you add them; whether you have given, received, or both, based on what you do in the app; and your sign-in method. You create an account with your email address (a magic link or a password) or with Sign in with Apple. Sign-in is handled by Supabase, which also provides our database and file storage for bill photos. If you sign in with email and a password, the password is stored by Supabase and is not readable by us. If you use Sign in with Apple, we receive your name and email address as Apple shares them with us, which may be a private relay address Apple provides instead of your real email.</p>
+    <p><strong>Account information:</strong> name and email address; city and state, if you add them; whether you have given, received, or both, based on what you do in the app; and your sign-in method. You create an account with your email address and a password, confirmed with a code we email you, or with Sign in with Apple. Sign-in is handled by Supabase, which also provides our database and file storage for bill photos. If you sign in with email and a password, the password is stored by Supabase and is not readable by us. If you use Sign in with Apple, we receive your name and email address as Apple shares them with us, which may be a private relay address Apple provides instead of your real email.</p>
     <p><strong>Request and profile information (Recipients):</strong> first name and last initial, city, bill category, bill amount and due date, your story, and any story photos you choose to add.</p>
     <p><strong>Profile photo:</strong> a photo you choose to add to your profile. It&#x27;s optional, and you can replace or remove it anytime in Profile.</p>
-    <p><strong>Bill documents (Recipients):</strong> a photo of your bill and, for rent, your lease and landlord statement. These can contain your full name, address, account numbers, and sometimes financial details.</p>
+    <p><strong>Bill documents (Recipients):</strong> a photo of your bill. This can contain your full name, address, account numbers, and sometimes financial details.</p>
     <p><strong>Payment information:</strong> card payments are collected and processed by Stripe. We receive a Stripe customer ID, card brand and last four digits, payment status, and amounts. We do not receive or store full card numbers.</p>
     <p><strong>Recipient identity and bank information:</strong> when you set up payouts in the helpd app, you enter your legal name and your US bank account&#x27;s routing and account numbers. The app sends your bank numbers directly to Stripe, which turns them into a secure token. helpd does not receive or store your full bank account number. If Stripe later needs more to confirm your identity, such as your date of birth, the last 4 digits of your Social Security number, or a photo of your ID, you enter it in the helpd app. It passes through helpd&#x27;s servers on its way to Stripe, and we do not store it. If Stripe needs a step that can&#x27;t be done in the app, you finish it on a Stripe page, and Stripe collects it directly. We receive your Stripe account ID, identity check status, your bank&#x27;s name and the last four digits of the account, and payout information as Stripe shares them with us.</p>
     <p><strong>Bank debit authorization (Recipients):</strong> when you agree to the bank debit authorization, we record the text you agreed to and its version, the date and time, your legal name as Stripe provides it, your email address at that time, your bank&#x27;s name and the last four digits of the account, a reference Stripe gives us to recognize that account, the app version, your device type, your IP address, and your browser or app information. We use this record to show that you agreed, to send you a copy, and to handle any bank debit, dispute, or question about it.</p>
@@ -110,5 +120,19 @@
     <p>We will post updates here and tell you in the app for material changes. Contact: helpd LLC, helpd@helpd.me.</p>
     </section>
   </main>
+  <footer class="site-footer">
+    <style>
+      .site-footer{margin:2.5rem 0 1rem;padding-top:1.15rem;border-top:1px solid #ddd;font-size:0.95rem;color:#333;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif}
+      .site-footer a{color:#111;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:rgba(17,17,17,.3)}
+      .site-footer a:hover{text-decoration-color:rgba(17,17,17,.75)}
+      .site-footer a:focus-visible{outline:2px solid #111;outline-offset:2px}
+      .site-footer .dot{opacity:.55;margin:0 .4rem}
+      .site-footer .copyright{margin:0.7em 0 0}
+    </style>
+    <nav aria-label="Footer">
+      <a href="/help/">Help</a><span class="dot" aria-hidden="true">·</span><a href="mailto:helpd@helpd.me">Contact</a><span class="dot" aria-hidden="true">·</span><a href="/terms/">Terms</a><span class="dot" aria-hidden="true">·</span><a href="/privacy/">Privacy</a>
+    </nav>
+    <p class="copyright">© 2027 helpd LLC</p>
+  </footer>
 </body>
 </html>
