@@ -332,15 +332,17 @@
         position: absolute;
         left: 0;
         right: 0;
-        top: 60svh;
-        bottom: auto;
-        height: 40svh;
-        z-index: 1;
+        top: auto;
+        bottom: 0;
+        height: 40%;
+        z-index: 0;
         pointer-events: none;
         background: linear-gradient(to top, rgba(12, 36, 28, .28) 0%, rgba(12, 36, 28, 0) 100%);
       }
 
       .stage {
+        position: relative;
+        top: 0;
         flex: none;
         height: 100svh;
         display: flex;
@@ -349,6 +351,8 @@
       }
 
       .hero {
+        position: relative;
+        z-index: 1;
         flex: 1;
         min-height: 0;
         justify-content: flex-start;
@@ -396,6 +400,8 @@
       }
 
       .cta {
+        position: relative;
+        z-index: 1;
         margin-top: auto;
         margin-bottom: max(12px, env(safe-area-inset-bottom));
         padding-top: 8px;
@@ -577,25 +583,6 @@
       <img src="assets/park-mobile.png" alt="" width="780" height="1688">
     </picture>
     <div class="glow" aria-hidden="true"></div>
-    <div class="scrim" aria-hidden="true"></div>
-
-    <nav class="nav-mobile" aria-label="Primary">
-      <a class="brand-mobile" href="/" aria-label="helpd home">
-        <picture>
-          <source type="image/webp" srcset="assets/helpd-icon.webp">
-          <img src="assets/helpd-icon.png" alt="" width="28" height="28">
-        </picture>
-      </a>
-      <div class="links-mobile">
-        <a href="/help">Help</a>
-        <span class="dot" aria-hidden="true">·</span>
-        <a href="mailto:helpd@helpd.me">Contact</a>
-        <span class="dot" aria-hidden="true">·</span>
-        <a href="/terms">Terms</a>
-        <span class="dot" aria-hidden="true">·</span>
-        <a href="/privacy">Privacy</a>
-      </div>
-    </nav>
 
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="/" aria-label="helpd home">
@@ -617,6 +604,24 @@
     </nav>
 
     <div class="stage">
+      <div class="scrim" aria-hidden="true"></div>
+      <nav class="nav-mobile" aria-label="Primary">
+        <a class="brand-mobile" href="/" aria-label="helpd home">
+          <picture>
+            <source type="image/webp" srcset="assets/helpd-icon.webp">
+            <img src="assets/helpd-icon.png" alt="" width="28" height="28">
+          </picture>
+        </a>
+        <div class="links-mobile">
+          <a href="/help">Help</a>
+          <span class="dot" aria-hidden="true">·</span>
+          <a href="mailto:helpd@helpd.me">Contact</a>
+          <span class="dot" aria-hidden="true">·</span>
+          <a href="/terms">Terms</a>
+          <span class="dot" aria-hidden="true">·</span>
+          <a href="/privacy">Privacy</a>
+        </div>
+      </nav>
       <section class="hero">
         <div class="lockup">
           <picture>
