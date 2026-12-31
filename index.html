@@ -227,6 +227,7 @@
     .foot-mobile { display: none; }
     .nav-mobile { display: none; }
     .copy-mobile { display: none; }
+    .edge-top, .edge-bottom { display: none; }
 
     /* ── Mobile: iOS Welcome screen ── */
     @media (max-width: 767px) {
@@ -234,12 +235,41 @@
         height: auto;
         overflow: visible;
         min-height: 100svh;
-        background: linear-gradient(to bottom, #2AA2DF 0 50%, #207259 50% 100%);
+        background-image: linear-gradient(to bottom, #2AA2DF 0 50%, #207259 50% 100%);
+      }
+
+      html { background-color: #207259; }
+      body { background-color: #2AA2DF; }
+
+      .edge-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: env(safe-area-inset-top, 0px);
+        min-height: 1px;
+        background: #2AA2DF;
+        z-index: 1;
+        pointer-events: none;
+        display: block;
+      }
+
+      .edge-bottom {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #207259;
+        z-index: 1;
+        pointer-events: none;
+        display: block;
       }
 
       .scene {
         height: 100svh;
         min-height: 100svh;
+        min-height: 100lvh;
         justify-content: space-between;
         padding-top: 0;
         padding-bottom: 0;
@@ -584,6 +614,8 @@
   </style>
 </head>
 <body>
+  <div class="edge-top"></div>
+  <div class="edge-bottom"></div>
   <div class="scene">
     <picture class="bg">
       <source media="(min-width: 768px) and (orientation: landscape)" type="image/webp" srcset="assets/park-desktop.webp">
