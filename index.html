@@ -227,7 +227,6 @@
     .foot-mobile { display: none; }
     .nav-mobile { display: none; }
     .copy-mobile { display: none; }
-    .edge-top, .edge-bottom { display: none; }
 
     /* ── Mobile: iOS Welcome screen ── */
     @media (max-width: 767px) {
@@ -239,32 +238,6 @@
 
       html { background-color: #207259; }
       body { background-color: #207259; }
-
-      .edge-top {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 8px;
-        background-color: #2AA2DF;
-        z-index: 9999;
-        pointer-events: none;
-        transform: none;
-        display: block;
-      }
-
-      .edge-bottom {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 8px;
-        background-color: #207259;
-        z-index: 9999;
-        pointer-events: none;
-        transform: none;
-        display: block;
-      }
 
       .scene {
         height: auto;
@@ -292,28 +265,6 @@
         object-fit: cover;
         object-position: bottom center;
         display: block;
-      }
-
-      .bg::before,
-      .bg::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        z-index: 1;
-        pointer-events: none;
-      }
-
-      .bg::before {
-        top: 0;
-        height: 90px;
-        background: linear-gradient(to bottom, #2AA2DF, transparent);
-      }
-
-      .bg::after {
-        bottom: 0;
-        height: 120px;
-        background: linear-gradient(to top, #207259, transparent);
       }
 
       .nav-mobile {
@@ -383,10 +334,10 @@
         left: 0;
         right: 0;
         bottom: 0;
-        height: 42%;
+        height: 40%;
         z-index: 1;
         pointer-events: none;
-        background: linear-gradient(to top, rgba(12, 36, 28, .42) 0%, rgba(12, 36, 28, .18) 42%, rgba(12, 36, 28, 0) 100%);
+        background: linear-gradient(to top, rgba(12, 36, 28, .28) 0%, rgba(12, 36, 28, 0) 100%);
       }
 
       .stage {
@@ -614,8 +565,6 @@
   </style>
 </head>
 <body>
-  <div class="edge-top"></div>
-  <div class="edge-bottom"></div>
   <div class="scene">
     <picture class="bg">
       <source media="(min-width: 768px) and (orientation: landscape)" type="image/webp" srcset="assets/park-desktop.webp">
