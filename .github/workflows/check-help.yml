@@ -1,0 +1,17 @@
+name: check-help
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Rebuild help page and fail if output is stale
+        run: node scripts/build-help.mjs --check
